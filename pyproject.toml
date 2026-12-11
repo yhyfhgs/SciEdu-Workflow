@@ -29,7 +29,7 @@ dev = [
     "pytest-asyncio>=0.24",
     "ruff>=0.8",
     "mypy>=1.13",
-    "httpx>=0.27",
+    "httpx2>=2.18",
 ]
 all = ["sciforge[gemini,pdf,db,compute,server,dev]"]
 
@@ -72,6 +72,7 @@ ignore_missing_imports = true
 
 [tool.pytest.ini_options]
 asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
 pythonpath = ["src"]
 testpaths = ["tests"]
 # 忽略云同步（iCloud/OneDrive/Dropbox）生成的 "name 2.py" 冲突副本，
